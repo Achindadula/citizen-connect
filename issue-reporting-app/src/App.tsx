@@ -24,7 +24,7 @@ const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { isAuthenticated } = useAuth();
 
   const authedBg: React.CSSProperties = {
-    backgroundImage: `url(${bgImage})`,
+    backgroundImage: `linear-gradient(rgba(15, 23, 42, 0.55), rgba(30, 27, 75, 0.45)), url(${bgImage})`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundAttachment: 'fixed',

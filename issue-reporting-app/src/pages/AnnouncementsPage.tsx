@@ -61,8 +61,8 @@ const AnnouncementsPage = () => {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">Public Announcements</h1>
+      <div className="bg-white/85 backdrop-blur-md rounded-xl shadow-xl border border-white/40 p-6 mb-8 flex justify-between items-center">
+        <h1 className="text-3xl font-bold bg-gradient-to-r from-slate-800 to-indigo-900 bg-clip-text text-transparent">Public Announcements</h1>
         {canCreate && (
           <button
             onClick={() => setShowCreateForm(!showCreateForm)}

@@ -43,13 +43,13 @@ const AdminDashboard = () => {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <div className="flex items-center justify-between mb-8">
-        <h1 className="text-3xl font-bold text-white">
+      <div className="bg-white/85 backdrop-blur-md rounded-xl shadow-xl border border-white/40 p-6 mb-8 flex items-center justify-between">
+        <h1 className="text-3xl font-bold bg-gradient-to-r from-slate-800 to-indigo-900 bg-clip-text text-transparent">
           Admin Dashboard
         </h1>
         <Link
           to="/admin/reports"
-          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded shadow"
+          className="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white px-5 py-2.5 rounded-lg shadow-lg shadow-indigo-500/30 font-medium transition-all"
         >
           View Reports
         </Link>
@@ -57,32 +57,32 @@ const AdminDashboard = () => {
 
       {/* Stats Cards */}
       <div className="grid md:grid-cols-5 gap-6 mb-8">
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <h3 className="text-gray-600 text-sm">Total Issues</h3>
-          <p className="text-3xl font-bold text-gray-900">{stats.totalIssues}</p>
+        <div className="bg-white/85 backdrop-blur-md rounded-xl shadow-xl border border-white/40 p-6 hover:scale-[1.02] transition-transform">
+          <h3 className="text-slate-600 text-sm font-medium">Total Issues</h3>
+          <p className="text-3xl font-bold bg-gradient-to-r from-slate-700 to-slate-900 bg-clip-text text-transparent">{stats.totalIssues}</p>
         </div>
-        <div className="bg-yellow-50 rounded-lg shadow-md p-6">
-          <h3 className="text-yellow-800 text-sm">Pending</h3>
-          <p className="text-3xl font-bold text-yellow-900">{stats.pendingIssues}</p>
+        <div className="bg-gradient-to-br from-amber-100/95 to-yellow-50/90 backdrop-blur-md rounded-xl shadow-xl border border-amber-200/50 p-6 hover:scale-[1.02] transition-transform">
+          <h3 className="text-amber-800 text-sm font-medium">Pending</h3>
+          <p className="text-3xl font-bold text-amber-900">{stats.pendingIssues}</p>
         </div>
-        <div className="bg-blue-50 rounded-lg shadow-md p-6">
-          <h3 className="text-blue-800 text-sm">In Progress</h3>
-          <p className="text-3xl font-bold text-blue-900">{stats.inProgressIssues}</p>
+        <div className="bg-gradient-to-br from-sky-100/95 to-blue-50/90 backdrop-blur-md rounded-xl shadow-xl border border-sky-200/50 p-6 hover:scale-[1.02] transition-transform">
+          <h3 className="text-sky-800 text-sm font-medium">In Progress</h3>
+          <p className="text-3xl font-bold text-sky-900">{stats.inProgressIssues}</p>
         </div>
-        <div className="bg-green-50 rounded-lg shadow-md p-6">
-          <h3 className="text-green-800 text-sm">Resolved</h3>
-          <p className="text-3xl font-bold text-green-900">{stats.resolvedIssues}</p>
+        <div className="bg-gradient-to-br from-emerald-100/95 to-green-50/90 backdrop-blur-md rounded-xl shadow-xl border border-emerald-200/50 p-6 hover:scale-[1.02] transition-transform">
+          <h3 className="text-emerald-800 text-sm font-medium">Resolved</h3>
+          <p className="text-3xl font-bold text-emerald-900">{stats.resolvedIssues}</p>
         </div>
-        <div className="bg-red-50 rounded-lg shadow-md p-6">
-          <h3 className="text-red-800 text-sm">Rejected</h3>
-          <p className="text-3xl font-bold text-red-900">{stats.rejectedIssues}</p>
+        <div className="bg-gradient-to-br from-rose-100/95 to-red-50/90 backdrop-blur-md rounded-xl shadow-xl border border-rose-200/50 p-6 hover:scale-[1.02] transition-transform">
+          <h3 className="text-rose-800 text-sm font-medium">Rejected</h3>
+          <p className="text-3xl font-bold text-rose-900">{stats.rejectedIssues}</p>
         </div>
       </div>
 
       {/* Charts */}
       <div className="grid md:grid-cols-2 gap-8 mb-8">
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-xl font-bold mb-4">Issues by Status</h2>
+        <div className="bg-white/85 backdrop-blur-md rounded-xl shadow-xl border border-white/40 p-6">
+          <h2 className="text-xl font-bold mb-4 text-slate-800">Issues by Status</h2>
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
               <Pie
@@ -105,8 +105,8 @@ const AdminDashboard = () => {
           </ResponsiveContainer>
         </div>
 
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-xl font-bold mb-4">Issues by Category</h2>
+        <div className="bg-white/85 backdrop-blur-md rounded-xl shadow-xl border border-white/40 p-6">
+          <h2 className="text-xl font-bold mb-4 text-slate-800">Issues by Category</h2>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={categoryBreakdown}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -121,55 +121,43 @@ const AdminDashboard = () => {
       </div>
 
       {/* Recent Issues */}
-      <div className="bg-white rounded-lg shadow-md p-6">
-        <h2 className="text-xl font-bold mb-4">Recent Issues</h2>
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+      <div className="bg-white/85 backdrop-blur-md rounded-xl shadow-xl border border-white/40 p-6">
+        <h2 className="text-xl font-bold mb-4 text-slate-800">Recent Issues</h2>
+        <div className="overflow-x-auto rounded-lg border border-slate-200/60">
+          <table className="min-w-full divide-y divide-slate-200">
+            <thead className="bg-gradient-to-r from-slate-800 to-indigo-900 text-white">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Title
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Category
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Status
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Reporter
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Date
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Actions
-                </th>
+                <th className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider">Title</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider">Category</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider">Status</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider">Reporter</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider">Date</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody className="bg-white/60 divide-y divide-slate-200/70">
               {recentIssues.map((issue) => (
-                <tr key={issue.id}>
-                  <td className="px-6 py-4 whitespace-nowrap">{issue.title}</td>
-                  <td className="px-6 py-4 whitespace-nowrap">{issue.category}</td>
+                <tr key={issue.id} className="hover:bg-indigo-50/70 transition-colors">
+                  <td className="px-6 py-4 whitespace-nowrap font-medium text-slate-800">{issue.title}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-slate-700">{issue.category}</td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <span className={`px-2 py-1 text-xs rounded ${
-                      issue.status === 'Pending' ? 'bg-yellow-100 text-yellow-800' :
-                      issue.status === 'InProgress' ? 'bg-blue-100 text-blue-800' :
-                      issue.status === 'Resolved' ? 'bg-green-100 text-green-800' :
-                      'bg-red-100 text-red-800'
+                    <span className={`px-2.5 py-1 text-xs font-semibold rounded-full ring-1 ring-inset ${
+                      issue.status === 'Pending' ? 'bg-amber-50 text-amber-800 ring-amber-200' :
+                      issue.status === 'InProgress' ? 'bg-sky-50 text-sky-800 ring-sky-200' :
+                      issue.status === 'Resolved' ? 'bg-emerald-50 text-emerald-800 ring-emerald-200' :
+                      'bg-rose-50 text-rose-800 ring-rose-200'
                     }`}>
                       {issue.status}
                     </span>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap">{issue.userName}</td>
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="px-6 py-4 whitespace-nowrap text-slate-700">{issue.userName}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-slate-600">
                     {new Date(issue.createdAt).toLocaleDateString()}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <Link
                       to={`/issues/${issue.id}`}
-                      className="text-blue-600 hover:text-blue-800 font-medium"
+                      className="text-indigo-600 hover:text-indigo-800 font-semibold hover:underline"
                     >
                       View & Update
                     </Link>

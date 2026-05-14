@@ -260,7 +260,9 @@ const ReportsPage = () => {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold text-gray-900 mb-2">Reports</h1>
+      <div className="bg-white/85 backdrop-blur-md rounded-xl shadow-xl border border-white/40 p-6 mb-6">
+        <h1 className="text-3xl font-bold bg-gradient-to-r from-slate-800 to-indigo-900 bg-clip-text text-transparent">Reports</h1>
+      </div>
 
       {/* Tabs — segmented pill control */}
       <div className="mb-6">
