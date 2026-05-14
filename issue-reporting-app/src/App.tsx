@@ -1,6 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Navbar from './components/Navbar';
@@ -18,12 +18,33 @@ import EditProfilePage from './pages/EditProfilePage';
 import AuthorityDashboard from './pages/AuthorityDashboard';
 import AuthoritiesPage from './pages/AuthoritiesPage';
 import ReportsPage from './pages/ReportsPage';
+import bgImage from './assets/bg.jpg';
+
+const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { isAuthenticated } = useAuth();
+
+  const authedBg: React.CSSProperties = {
+    backgroundImage: `url(${bgImage})`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundAttachment: 'fixed',
+  };
+
+  return (
+    <div
+      className={isAuthenticated ? 'min-h-screen' : 'min-h-screen bg-gray-50'}
+      style={isAuthenticated ? authedBg : undefined}
+    >
+      {children}
+    </div>
+  );
+};
 
 const App: React.FC = () => {
   return (
     <Router>
       <AuthProvider>
-        <div className="min-h-screen bg-gray-50">
+        <AppShell>
           <Navbar />
           <Routes>
             <Route path="/" element={<LandingPage />} />
@@ -105,7 +126,7 @@ const App: React.FC = () => {
             />
           </Routes>
           <ToastContainer position="top-right" autoClose={3000} />
-        </div>
+        </AppShell>
       </AuthProvider>
     </Router>
   );
