@@ -23,7 +23,7 @@ A full-stack web application for reporting and tracking community issues in Sri 
 
 ## Features
 
-### For Citizens
+### For Citizens in srilanka
 - Register and login
 - Report issues with photos and GPS location
 - Track status of reported issues
